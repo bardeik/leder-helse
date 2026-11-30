@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { ReminderEngine } from "@/components/ReminderEngine";
+import { StoragePersistence } from "@/components/StoragePersistence";
 import { ServiceWorkerCleanup } from "@/components/ServiceWorkerCleanup";
 import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { LanguagePrompt } from "@/i18n/LanguagePrompt";
@@ -27,6 +28,7 @@ export default function RootLayout({
           <LanguagePrompt />
           <ServiceWorkerCleanup />
           <ReminderEngine />
+          <StoragePersistence />
           <Nav />
           <main>{children}</main>
         </LanguageProvider>

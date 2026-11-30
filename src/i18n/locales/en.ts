@@ -265,7 +265,17 @@ export const en: TranslationDict = {
     importFailed: "Backup import failed.",
     storageSummaryFailed: "Could not read local storage summary.",
     backupTooLarge: "Backup is too large. Maximum size is 5 MB.",
-    backupInvalidJson: "Backup must be valid JSON."
+    backupInvalidJson: "Backup must be valid JSON.",
+    storagePersistedLabel: "Storage protection",
+    storagePersisted: "Persistent: the browser will not clear your data automatically.",
+    storageNotPersisted: "Not persistent: the browser may clear local data if space runs low. Export a backup regularly.",
+    storagePersistenceUnsupported: "Not supported by this browser.",
+  },
+  backupReminder: {
+    title: "Time for a backup",
+    body: "You have not exported a backup in the last 30 days. Your data only lives on this device.",
+    settingsLink: "Go to settings",
+    dismissButton: "Remind me later"
   },
 
   notifications: {

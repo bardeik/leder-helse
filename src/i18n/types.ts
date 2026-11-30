@@ -262,6 +262,17 @@ export interface TranslationDict {
     storageSummaryFailed: string;
     backupTooLarge: string;
     backupInvalidJson: string;
+    storagePersistedLabel: string;
+    storagePersisted: string;
+    storageNotPersisted: string;
+    storagePersistenceUnsupported: string;
+  };
+
+  backupReminder: {
+    title: string;
+    body: string;
+    settingsLink: string;
+    dismissButton: string;
   };
 
   notifications: {

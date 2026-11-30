@@ -758,3 +758,7 @@ small.muted {
 .workout-summary p {
   margin: 0.2rem 0 0.75rem;
 }
+
+.backup-reminder {
+  border-left: 4px solid #c98a1b;
+}
