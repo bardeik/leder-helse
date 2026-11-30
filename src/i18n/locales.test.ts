@@ -41,6 +41,10 @@ function exerciseDictionary(locale: "no" | "en") {
 
   t.log.titleDate("2026-05-01");
   t.log.activitiesDate("2026-05-01");
+  expect(typeof t.log.stretchDurationLabel).toBe("string");
+  expect(typeof t.log.intervalDurationLabel).toBe("string");
+  expect(typeof t.log.addStretchButton).toBe("string");
+  expect(typeof t.log.addIntervalButton).toBe("string");
 
   t.checkIn.weekStarting("2026-05-01");
 

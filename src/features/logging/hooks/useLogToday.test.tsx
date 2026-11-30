@@ -300,6 +300,31 @@ describe("useLogToday", () => {
     );
   });
 
+  it("adds timed stretching and interval workouts with their durations", async () => {
+    let latest: HookValue | undefined;
+
+    await act(async () => {
+      render(<HookHarness onChange={(v) => (latest = v)} />);
+      await flushPromises();
+    });
+
+    await act(async () => {
+      await latest?.addQuickWorkout("stretch", 15);
+      await latest?.addQuickWorkout("interval", 20);
+      await flushPromises();
+    });
+
+    expect(workoutLogsRepo.upsert).toHaveBeenNthCalledWith(
+      1,
+      expect.objectContaining({ type: "stretch", durationMin: 15, date: TODAY })
+    );
+    expect(workoutLogsRepo.upsert).toHaveBeenNthCalledWith(
+      2,
+      expect.objectContaining({ type: "interval", durationMin: 20, date: TODAY })
+    );
+    expect(latest?.todayWorkouts.map(({ type }) => type)).toEqual(["interval", "stretch"]);
+  });
+
   it("removes a workout from the list", async () => {
     vi.mocked(workoutLogsRepo.listByDate).mockResolvedValue([
       { id: 42, dateTime: `${TODAY}T07:00:00.000Z`, date: TODAY, type: "walk" }

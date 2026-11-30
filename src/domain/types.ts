@@ -1,4 +1,4 @@
-export type WorkoutType = "strength" | "walk";
+export type WorkoutType = "strength" | "walk" | "stretch" | "interval";
 export type HealthStatus = "green" | "yellow" | "red";
 
 export interface ManualTimerSettings {

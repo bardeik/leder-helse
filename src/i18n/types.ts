@@ -135,6 +135,11 @@ export interface TranslationDict {
     sleepHoursPlaceholder: string;
     addWalkButton: string;
     addStrengthButton: string;
+    timedActivitiesLabel: string;
+    stretchDurationLabel: string;
+    intervalDurationLabel: string;
+    addStretchButton: string;
+    addIntervalButton: string;
     activitiesToday: string;
     activitiesDate: (date: string) => string;
     noWorkoutsYet: string;

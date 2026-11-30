@@ -2,10 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { exportBackup, getStorageSummary, importBackup, type BackupDataSource } from "@/data/backup";
 import { MAX_BACKUP_JSON_BYTES, MAX_BACKUP_SIZE_LABEL } from "@/domain/backupLimits";
 
-function createMockDb(): BackupDataSource {
+function createMockDb(
+  workoutData = [{ id: 1, dateTime: "2026-04-18T07:15:00.000Z", date: "2026-04-18", type: "walk" }]
+): BackupDataSource {
   const dailyLogsData = [{ date: "2026-04-18", energy: 4, sleepOk: true }];
   const weeklyCheckInData = [{ weekStartDate: "2026-04-13", weightKg: 80.2 }];
-  const workoutData = [{ id: 1, dateTime: "2026-04-18T07:15:00.000Z", date: "2026-04-18", type: "walk" }];
 
   return {
     dailyLogs: {
@@ -39,6 +40,25 @@ describe("backup import/export", () => {
     expect(parsed.dailyLogs).toHaveLength(1);
     expect(parsed.weeklyCheckIns).toHaveLength(1);
     expect(parsed.workoutLogs).toHaveLength(1);
+  });
+
+  it("round-trips timed workout types in version 1 backups", async () => {
+    const workouts = [
+      { id: 2, dateTime: "2026-04-18T08:15:00.000Z", date: "2026-04-18", type: "stretch", durationMin: 15 },
+      { id: 3, dateTime: "2026-04-18T09:15:00.000Z", date: "2026-04-18", type: "interval", durationMin: 20 }
+    ];
+    const json = await exportBackup(createMockDb(workouts));
+    const targetDb = createMockDb([]);
+
+    await importBackup(json, targetDb);
+
+    expect(JSON.parse(json).version).toBe(1);
+    expect(targetDb.workoutLogs.bulkPut).toHaveBeenCalledWith(
+      expect.arrayContaining([
+        expect.objectContaining({ type: "stretch", durationMin: 15 }),
+        expect.objectContaining({ type: "interval", durationMin: 20 })
+      ])
+    );
   });
 
   it("summarizes stored item counts", async () => {
