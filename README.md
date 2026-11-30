@@ -5,7 +5,8 @@ Offline-first app for a 6-week health loop.
 ## Current features / Nåværende funksjoner
 - Weekly weigh-in and review / Ukentlig veiing og refleksjon
 - Daily energy and sleep logging with auto-save / Daglig energi- og søvnlogg med autolagring
-- Workouts: Strength A, Strength B, Walk / Økter: Styrke A, Styrke B, Gåtur
+- Workouts: Strength A, Strength B, Walk, Stretching, Tabata/interval sessions / Økter: Styrke A, Styrke B, Gåtur, tøying og Tabata/intervalløkter
+- Timed workouts are manually logged with duration; the timer does not auto-log them / Tidsøkter loggføres manuelt med varighet; timeren logger dem ikke automatisk
 - Dashboard with adherence, trends, next actions, and recent workouts / Oversikt med etterlevelse, trender, neste tiltak og nylige økter
 - Local JSON backup export/import / Lokal JSON-sikkerhetskopi med eksport/import
 - Browser notification reminders stored locally / Nettleservarsler lagret lokalt

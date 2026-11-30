@@ -59,6 +59,18 @@ describe("domain calculations", () => {
     expect(progress.remainingWalks).toBe(4);
   });
 
+  it("does not count stretching or interval sessions toward strength or walk goals", () => {
+    const progress = calculateWeeklyWorkoutProgress("2026-04-13", [
+      { dateTime: "2026-04-13T07:00:00.000Z", date: "2026-04-13", type: "stretch", durationMin: 15 },
+      { dateTime: "2026-04-14T07:00:00.000Z", date: "2026-04-14", type: "interval", durationMin: 20 }
+    ]);
+
+    expect(progress.strengthWorkouts).toBe(0);
+    expect(progress.walks).toBe(0);
+    expect(progress.completedGoals).toBe(0);
+    expect(progress.remainingGoals).toBe(7);
+  });
+
   it("prorates adherence to elapsed days for the current week", () => {
     // day 3 of week: Monday 2026-04-13, today 2026-04-15 → daysElapsed = 3
     const dailyLogs: DailyLog[] = [

@@ -8,6 +8,11 @@ import { formatWorkoutType } from "@/domain/workouts";
 import { FloatingSaveNotice } from "@/components/FloatingSaveNotice";
 import { useTranslation } from "@/i18n/LanguageProvider";
 
+function parseWorkoutDuration(value: string): number | undefined {
+  const duration = Number(value);
+  return Number.isInteger(duration) && duration >= 1 && duration <= 300 ? duration : undefined;
+}
+
 export function LogTodayForm() {
   const { locale, translations: t } = useTranslation();
   const {
@@ -28,6 +33,8 @@ export function LogTodayForm() {
   } = useLogToday();
   const [sleepHoursFocused, setSleepHoursFocused] = useState(false);
   const [sleepHoursInput, setSleepHoursInput] = useState("");
+  const [stretchDuration, setStretchDuration] = useState("10");
+  const [intervalDuration, setIntervalDuration] = useState("20");
 
   const isToday = selectedDate === today;
 
@@ -168,6 +175,62 @@ export function LogTodayForm() {
             {t.log.addStrengthButton}
           </button>
         </div>
+
+        <fieldset className="fieldset-reset">
+          <legend>{t.log.timedActivitiesLabel}</legend>
+          <div className="grid grid-2">
+            <div>
+              <label htmlFor="stretch-duration">{t.log.stretchDurationLabel}</label>
+              <input
+                id="stretch-duration"
+                type="number"
+                min={1}
+                max={300}
+                step={1}
+                value={stretchDuration}
+                onChange={(event) => setStretchDuration(event.target.value)}
+              />
+              <button
+                className="secondary"
+                type="button"
+                disabled={parseWorkoutDuration(stretchDuration) === undefined}
+                onClick={() => {
+                  const duration = parseWorkoutDuration(stretchDuration);
+                  if (duration !== undefined) {
+                    void addQuickWorkout("stretch", duration);
+                  }
+                }}
+              >
+                {t.log.addStretchButton}
+              </button>
+            </div>
+            <div>
+              <label htmlFor="interval-duration">{t.log.intervalDurationLabel}</label>
+              <input
+                id="interval-duration"
+                type="number"
+                min={1}
+                max={300}
+                step={1}
+                value={intervalDuration}
+                onChange={(event) => setIntervalDuration(event.target.value)}
+              />
+              <button
+                className="secondary"
+                type="button"
+                disabled={parseWorkoutDuration(intervalDuration) === undefined}
+                onClick={() => {
+                  const duration = parseWorkoutDuration(intervalDuration);
+                  if (duration !== undefined) {
+                    void addQuickWorkout("interval", duration);
+                  }
+                }}
+              >
+                {t.log.addIntervalButton}
+              </button>
+            </div>
+          </div>
+        </fieldset>
 
         <div>
           <strong>{isToday ? t.log.activitiesToday : t.log.activitiesDate(selectedDate)}</strong>
