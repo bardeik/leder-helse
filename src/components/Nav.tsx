@@ -15,6 +15,7 @@ export function Nav() {
     "/check-in": t.nav.pages.checkIn,
     "/workout": t.nav.pages.workout,
     "/manual-timer": t.nav.pages.manualTimer,
+    "/sequence-timer": t.nav.pages.sequenceTimer,
     "/settings": t.nav.pages.settings
   };
   const pageTitle = pageTitleByPath[pathname] ?? t.nav.brandName;
@@ -54,6 +55,9 @@ export function Nav() {
           </Link>
           <Link className="topbar-menu-link" href="/manual-timer" role="menuitem" onClick={() => setMenuOpen(false)}>
             {t.nav.pages.manualTimer}
+          </Link>
+          <Link className="topbar-menu-link" href="/sequence-timer" role="menuitem" onClick={() => setMenuOpen(false)}>
+            {t.nav.pages.sequenceTimer}
           </Link>
           <Link className="topbar-menu-link" href="/settings" role="menuitem" onClick={() => setMenuOpen(false)}>
             {t.nav.pages.settings}

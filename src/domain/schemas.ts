@@ -11,6 +11,14 @@ export const manualTimerSettingsSchema = z.object({
   rounds: z.number().int().min(1).max(99)
 });
 
+export const sequenceTimerSettingsSchema = z.object({
+  work: z.number().int().min(1).max(600),
+  rest: z.number().int().min(0).max(600),
+  rounds: z.number().int().min(1).max(99),
+  hold: z.number().int().min(1).max(600),
+  transition: z.number().int().min(0).max(600)
+});
+
 export const dailyLogSchema = z.object({
   date: isoDateSchema,
   energy: z.number().int().min(1).max(5),

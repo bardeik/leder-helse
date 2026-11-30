@@ -31,8 +31,34 @@ export const no: TranslationDict = {
       checkIn: "Ukentlig innsjekk",
       workout: "Intervalløkt",
       manualTimer: "Manuell tidtaking",
+      sequenceTimer: "Tabata og tøying",
       settings: "Innstillinger"
     }
+  },
+
+  sequenceTimer: {
+    tabata: "Tabata",
+    stretching: "Tøying",
+    work: "Arbeid (sekunder)",
+    rest: "Hvile (sekunder)",
+    rounds: "Runder",
+    hold: "Holdetid (sekunder)",
+    transition: "Overgang (sekunder)",
+    current: "Nå",
+    next: "Neste",
+    nextExercise: "Neste øvelse",
+    none: "Ingen",
+    progress: "Fremdrift",
+    invalid: "Bruk heltall: arbeid og holdetid 1–600, hvile og overgang 0–600 sekunder, og 1–99 runder.",
+    exercise: "Arbeid",
+    transitionStep: "Bytt øvelse",
+    hamstringLeft: "Bakside lår – venstre",
+    hamstringRight: "Bakside lår – høyre",
+    calfLeft: "Legg – venstre",
+    calfRight: "Legg – høyre",
+    shoulders: "Skuldre – begge sider",
+    preset: "Tøy bakside lår, legger og skuldre.",
+    confirmReset: "Vil du nullstille denne økten?"
   },
 
   manualTimer: {

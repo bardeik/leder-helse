@@ -132,7 +132,7 @@ test("serves hardened production headers and loads without CSP console violation
       pageErrors.push(error.message);
     });
 
-    for (const route of ["/", "/check-in", "/log", "/manual-timer", "/settings", "/workout"]) {
+    for (const route of ["/", "/check-in", "/log", "/manual-timer", "/sequence-timer", "/settings", "/workout"]) {
       const pageResponse = await page.goto(`${productionBrowserUrl}${route}`, { waitUntil: "networkidle" });
       expect(pageResponse?.ok(), `${route} should load successfully`).toBeTruthy();
       await expect(page.locator("h1").first()).toBeVisible();

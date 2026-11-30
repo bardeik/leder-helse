@@ -66,6 +66,8 @@ describe("locales", () => {
     expect(getTranslation("en").nav.pages.home).toBe("Overview");
     expect(getTranslation("no").nav.pages.manualTimer).toBe("Manuell tidtaking");
     expect(getTranslation("en").nav.pages.manualTimer).toBe("Manual timer");
+    expect(getTranslation("no").sequenceTimer.hamstringLeft).toContain("venstre");
+    expect(getTranslation("en").sequenceTimer.hamstringLeft).toContain("left");
   });
 
   it("keeps the Norwegian and English translation trees in sync", () => {

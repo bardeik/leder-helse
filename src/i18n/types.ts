@@ -32,8 +32,34 @@ export interface TranslationDict {
       checkIn: string;
       workout: string;
       manualTimer: string;
+      sequenceTimer: string;
       settings: string;
     };
+  };
+
+  sequenceTimer: {
+    tabata: string;
+    stretching: string;
+    work: string;
+    rest: string;
+    rounds: string;
+    hold: string;
+    transition: string;
+    current: string;
+    next: string;
+    nextExercise: string;
+    none: string;
+    progress: string;
+    invalid: string;
+    exercise: string;
+    transitionStep: string;
+    hamstringLeft: string;
+    hamstringRight: string;
+    calfLeft: string;
+    calfRight: string;
+    shoulders: string;
+    preset: string;
+    confirmReset: string;
   };
 
   manualTimer: {
