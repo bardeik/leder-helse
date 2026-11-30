@@ -35,7 +35,7 @@ export const weeklyCheckInSchema = z.object({
 });
 
 export const workoutTypeSchema = z
-  .enum(["strength", "walk", "strengthA", "strengthB"])
+  .enum(["strength", "walk", "stretch", "interval", "strengthA", "strengthB"])
   .transform<WorkoutType>((type) => (type === "strengthA" || type === "strengthB" ? "strength" : type));
 
 export const workoutLogSchema = z.object({

@@ -36,3 +36,6 @@ jobs:
 
       - name: Run security headers E2E smoke
         run: npm run test:e2e -- tests/e2e/headers.spec.ts --project="Desktop Chrome"
+
+      - name: Run sequence timer E2E
+        run: npm run test:e2e -- tests/e2e/sequence-timer.spec.ts --project="Desktop Chrome" --project="Mobile Chrome"

@@ -23,6 +23,23 @@ describe("domain validation helpers", () => {
         durationMin: 45
       })
     ).not.toThrow();
+
+    expect(() =>
+      validateWorkoutLog({
+        dateTime: "2026-04-20T12:00:00.000Z",
+        date: "2026-04-20",
+        type: "stretch",
+        durationMin: 15
+      })
+    ).not.toThrow();
+    expect(() =>
+      validateWorkoutLog({
+        dateTime: "2026-04-20T12:00:00.000Z",
+        date: "2026-04-20",
+        type: "interval",
+        durationMin: 20
+      })
+    ).not.toThrow();
   });
 
   it("accepts ordinary dates and leap days in runtime and zod validation", () => {
@@ -173,15 +190,23 @@ describe("domain validation helpers", () => {
   it("normalizes workout types in zod-based backup parsing", () => {
     expect(workoutTypeSchema.parse("strengthA")).toBe("strength");
     expect(workoutTypeSchema.parse("walk")).toBe("walk");
+    expect(workoutTypeSchema.parse("stretch")).toBe("stretch");
+    expect(workoutTypeSchema.parse("interval")).toBe("interval");
 
     const parsed = backupSchema.parse({
       version: 1,
       exportedAt: "2026-04-20T08:24:30.102Z",
       dailyLogs: [],
       weeklyCheckIns: [],
-      workoutLogs: [{ dateTime: "2026-04-20T12:00:00.000Z", date: "2026-04-20", type: "strengthB" }]
+      workoutLogs: [
+        { dateTime: "2026-04-20T12:00:00.000Z", date: "2026-04-20", type: "strengthB" },
+        { dateTime: "2026-04-20T12:15:00.000Z", date: "2026-04-20", type: "stretch", durationMin: 15 },
+        { dateTime: "2026-04-20T12:30:00.000Z", date: "2026-04-20", type: "interval", durationMin: 20 }
+      ]
     });
 
     expect(parsed.workoutLogs[0]?.type).toBe("strength");
+    expect(parsed.workoutLogs[1]).toMatchObject({ type: "stretch", durationMin: 15 });
+    expect(parsed.workoutLogs[2]).toMatchObject({ type: "interval", durationMin: 20 });
   });
 });

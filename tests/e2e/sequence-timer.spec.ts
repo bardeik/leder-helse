@@ -23,8 +23,8 @@ test("navigates to Tabata and runs adjusted intervals with hold and completion",
   await expect(page.getByLabel("sekunder", { exact: true })).toHaveText(remaining!);
   await page.getByRole("button", { name: "Fortsett" }).click();
   await page.clock.runFor(3000);
-  await expect(page.getByRole("status")).toHaveText("Fullført");
-  await expect(page.getByLabel("Fremdrift: 100%")).toHaveValue("100");
+  await expect(page.getByRole("status").filter({ hasText: /^Fullført$/ })).toBeVisible();
+  await expect(page.getByLabel("Fremdrift: 100%")).toHaveJSProperty("value", 100);
   await page.getByRole("button", { name: "Nullstill" }).click();
   await expect(page.getByLabel("Runder")).toBeEnabled();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -44,5 +44,5 @@ test("shows named stretches, sides and transitions", async ({ page }) => {
   await expect(page.locator("p").filter({ hasText: "Nå:" })).toContainText("Bytt øvelse");
   await expect(page.locator("p").filter({ hasText: "Neste:" })).toContainText("Bakside lår – høyre");
   await page.clock.runFor(8000);
-  await expect(page.getByRole("status")).toHaveText("Fullført");
+  await expect(page.getByRole("status").filter({ hasText: /^Fullført$/ })).toBeVisible();
 });
