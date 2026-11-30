@@ -13,6 +13,12 @@ Offline-first app for a 6-week health loop.
 - Bilingual UI with Norwegian and English text / Tospråklig UI med norsk og engelsk tekst
 - First-open language choice and settings switcher / Språkvalg ved første åpning og bytte i innstillinger
 - Manual interval timer with adjustable activity, rest and rounds / Manuell tidtaking med justerbar aktivitet, pause og runder
+- Tabata and guided stretching timers / Tidtaking for Tabata og veiledet tøying
+
+## Tabata and stretching / Tabata og tøying
+- Open `/sequence-timer` from the menu. Tabata defaults to 20 seconds work, 10 seconds rest and 8 rounds; adjust all three before starting. / Åpne `/sequence-timer` fra menyen. Tabata starter med 20 sekunder arbeid, 10 sekunder hvile og 8 runder; alle kan justeres før start.
+- Stretching uses a fixed sequence of named exercises and sides, with adjustable hold and transition times. Both show the current and next step and elapsed-time progress. / Tøying bruker en fast sekvens med navngitte øvelser og sider, med justerbar holdetid og overgang. Begge viser gjeldende og neste steg samt tidsbasert fremdrift.
+- Sessions and settings are not saved or logged. Sound, screen wake lock and background pause have the same browser limitations as the manual timer below. / Økter og innstillinger lagres eller loggføres ikke. Lyd, skjermlås og pause i bakgrunnen har samme nettleserbegrensninger som den manuelle timeren nedenfor.
 
 ## Manual timer / Manuell tidtaking
 - Open `/manual-timer` from the menu. Defaults: 40 seconds activity, 20 seconds rest, 6 rounds. Duration buttons adjust by 10 seconds; round buttons adjust by one. / Åpne `/manual-timer` fra menyen. Standard: 40 sekunder aktivitet, 20 sekunder pause, 6 runder. Tidsknappene justerer med 10 sekunder; rundeknappene justerer med én.

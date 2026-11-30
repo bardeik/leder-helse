@@ -31,8 +31,34 @@ export const en: TranslationDict = {
       checkIn: "Weekly check-in",
       workout: "Workout",
       manualTimer: "Manual timer",
+      sequenceTimer: "Tabata and stretching",
       settings: "Settings"
     }
+  },
+
+  sequenceTimer: {
+    tabata: "Tabata",
+    stretching: "Stretching",
+    work: "Work (seconds)",
+    rest: "Rest (seconds)",
+    rounds: "Rounds",
+    hold: "Hold (seconds)",
+    transition: "Transition (seconds)",
+    current: "Now",
+    next: "Next",
+    nextExercise: "Next exercise",
+    none: "None",
+    progress: "Progress",
+    invalid: "Use whole numbers: work and hold 1–600, rest and transition 0–600 seconds, and 1–99 rounds.",
+    exercise: "Work",
+    transitionStep: "Change exercise",
+    hamstringLeft: "Hamstring – left",
+    hamstringRight: "Hamstring – right",
+    calfLeft: "Calf – left",
+    calfRight: "Calf – right",
+    shoulders: "Shoulders – both sides",
+    preset: "Stretch your hamstrings, calves and shoulders.",
+    confirmReset: "Reset this session?"
   },
 
   manualTimer: {
