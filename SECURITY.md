@@ -21,8 +21,8 @@
 - Ny tekst må finnes både på norsk og engelsk, og paritetstester for oversettelser må passere.
 
 ## Development dependency advisory / Varsel for utviklingsavhengighet
-- GHSA-vfj7-8cjw-p6xm for `braces@3.0.3` was withdrawn. The package remains in the development-only path `eslint-config-next@16.4.6` -> `@next/eslint-plugin-next@16.4.6` -> `fast-glob@3.3.1` -> `micromatch@4.0.8` -> `braces@3.0.3`; no patched `braces` release is available. As of 2026-10-26, `npm audit` reports no vulnerabilities. Keep the production audit gate enabled.
-- GHSA-vfj7-8cjw-p6xm for `braces@3.0.3` er trukket tilbake. Pakken finnes fortsatt i den utviklingsavhengige kjeden `eslint-config-next@16.4.6` -> `@next/eslint-plugin-next@16.4.6` -> `fast-glob@3.3.1` -> `micromatch@4.0.8` -> `braces@3.0.3`; det finnes ingen patchet `braces`-versjon. Per 2026-10-26 rapporterer `npm audit` ingen sårbarheter. Behold produksjonskontrollen aktiv.
+- GHSA-vfj7-8cjw-p6xm for `braces@3.0.3` was withdrawn. The package remains in the development-only path `eslint-config-next@16.4.6` -> `@next/eslint-plugin-next@16.4.6` -> `fast-glob@3.3.1` -> `micromatch@4.0.8` -> `braces@3.0.3`; no patched `braces` release is available. As of 2026-11-30, `npm audit` reports no vulnerabilities. Keep the production audit gate enabled. Next recheck: 2026-12-31.
+- GHSA-vfj7-8cjw-p6xm for `braces@3.0.3` er trukket tilbake. Pakken finnes fortsatt i den utviklingsavhengige kjeden `eslint-config-next@16.4.6` -> `@next/eslint-plugin-next@16.4.6` -> `fast-glob@3.3.1` -> `micromatch@4.0.8` -> `braces@3.0.3`; det finnes ingen patchet `braces`-versjon. Per 2026-11-30 rapporterer `npm audit` ingen sårbarheter. Behold produksjonskontrollen aktiv. Neste ny vurdering: 2026-12-31.
 
 ## Current security constraints / Gjeldende sikkerhetsgrenser
 - Backup import is local and user-initiated, with a 5 MB pre-parse size limit and a maximum of 10,000 imported records per collection.
