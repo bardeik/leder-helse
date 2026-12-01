@@ -166,46 +166,56 @@ export function DashboardView({
         <dl className="dashboard-summary-grid">
           <div className="dashboard-summary-item">
             <dt>{t.dashboard.energyLabel}</dt>
-            <dd>{t.dashboard.daysOf7Format(weekSummary.energyDays)}</dd>
-            <small className="muted">
-              {weekSummary.missingEnergyDays === 0
-                ? t.dashboard.completeThisWeek
-                : t.dashboard.daysMissing(weekSummary.missingEnergyDays)}
-            </small>
+            <dd>
+              {t.dashboard.daysOf7Format(weekSummary.energyDays)}
+              <small className="muted">
+                {weekSummary.missingEnergyDays === 0
+                  ? t.dashboard.completeThisWeek
+                  : t.dashboard.daysMissing(weekSummary.missingEnergyDays)}
+              </small>
+            </dd>
           </div>
           <div className="dashboard-summary-item">
             <dt>{t.dashboard.sleepLabel}</dt>
-            <dd>{t.dashboard.daysOf7Format(weekSummary.sleepDays)}</dd>
-            <small className="muted">
-              {weekSummary.missingSleepDays === 0
-                ? t.dashboard.completeThisWeek
-                : t.dashboard.daysMissing(weekSummary.missingSleepDays)}
-            </small>
+            <dd>
+              {t.dashboard.daysOf7Format(weekSummary.sleepDays)}
+              <small className="muted">
+                {weekSummary.missingSleepDays === 0
+                  ? t.dashboard.completeThisWeek
+                  : t.dashboard.daysMissing(weekSummary.missingSleepDays)}
+              </small>
+            </dd>
           </div>
           <div className="dashboard-summary-item">
             <dt>{t.dashboard.strengthWorkoutsLabel}</dt>
-            <dd>{t.dashboard.ofGoalFormat(weekSummary.strengthWorkouts, WEEKLY_STRENGTH_GOAL)}</dd>
-            <small className="muted">
-              {weekSummary.remainingStrengthWorkouts === 0
-                ? t.dashboard.strengthGoalReached
-                : t.dashboard.strengthWorkoutsRemaining(weekSummary.remainingStrengthWorkouts)}
-            </small>
+            <dd>
+              {t.dashboard.ofGoalFormat(weekSummary.strengthWorkouts, WEEKLY_STRENGTH_GOAL)}
+              <small className="muted">
+                {weekSummary.remainingStrengthWorkouts === 0
+                  ? t.dashboard.strengthGoalReached
+                  : t.dashboard.strengthWorkoutsRemaining(weekSummary.remainingStrengthWorkouts)}
+              </small>
+            </dd>
           </div>
           <div className="dashboard-summary-item">
             <dt>{t.dashboard.walksLabel}</dt>
-            <dd>{t.dashboard.ofGoalFormat(weekSummary.walks, WEEKLY_WALK_GOAL)}</dd>
-            <small className="muted">
-              {weekSummary.remainingWalks === 0
-                ? t.dashboard.walksGoalReached
-                : t.dashboard.walksRemaining(weekSummary.remainingWalks)}
-            </small>
+            <dd>
+              {t.dashboard.ofGoalFormat(weekSummary.walks, WEEKLY_WALK_GOAL)}
+              <small className="muted">
+                {weekSummary.remainingWalks === 0
+                  ? t.dashboard.walksGoalReached
+                  : t.dashboard.walksRemaining(weekSummary.remainingWalks)}
+              </small>
+            </dd>
           </div>
           <div className="dashboard-summary-item">
             <dt>{t.dashboard.weeklyCheckInLabel}</dt>
-            <dd>{weekSummary.weightLogged ? t.dashboard.registered : t.dashboard.missing}</dd>
-            <small className="muted">
-              {weekSummary.weightLogged ? t.dashboard.weightLoggedThisWeek : t.dashboard.weightNotLogged}
-            </small>
+            <dd>
+              {weekSummary.weightLogged ? t.dashboard.registered : t.dashboard.missing}
+              <small className="muted">
+                {weekSummary.weightLogged ? t.dashboard.weightLoggedThisWeek : t.dashboard.weightNotLogged}
+              </small>
+            </dd>
           </div>
         </dl>
       </section>
