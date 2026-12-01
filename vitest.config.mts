@@ -32,10 +32,10 @@ export default defineConfig({
         "src/features/workout/components/WorkoutSummary.tsx"
       ],
       thresholds: {
-        lines: 88,
-        functions: 88,
-        branches: 75,
-        statements: 88
+        lines: 93,
+        functions: 92,
+        branches: 83,
+        statements: 92
       }
     }
   }
