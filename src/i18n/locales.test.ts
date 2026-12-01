@@ -59,6 +59,7 @@ function exerciseDictionary(locale: "no" | "en") {
 
   t.settings.storageSummary(1, 2, 3);
   t.settings.notificationPermission("default");
+  expect(t.backupReminder.body).toContain("30");
 }
 
 describe("locales", () => {

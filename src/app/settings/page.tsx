@@ -14,6 +14,9 @@ import {
   saveReminderSettings,
   type ReminderSettings
 } from "@/features/settings/notifications";
+import { BackupReminderNotice } from "@/components/BackupReminderNotice";
+import { recordBackupExport } from "@/features/settings/backupReminder";
+import { isStoragePersisted } from "@/features/settings/storagePersistence";
 import { useTranslation } from "@/i18n/LanguageProvider";
 
 export default function SettingsPage() {
@@ -24,6 +27,12 @@ export default function SettingsPage() {
   const [summary, setSummary] = useState<StorageSummary | null>(null);
   const [busy, setBusy] = useState(false);
   const [importMode, setImportMode] = useState<BackupImportMode>("overwrite");
+
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    void isStoragePersisted().then(setPersisted);
+  }, []);
 
   const canUseNotifications = useSyncExternalStore(
     () => () => undefined,
@@ -76,6 +85,7 @@ export default function SettingsPage() {
       link.remove();
       window.URL.revokeObjectURL(objectUrl);
 
+      recordBackupExport();
       setMessage(t.settings.exportSuccess);
       await refreshSummary();
     } catch {
@@ -124,6 +134,8 @@ export default function SettingsPage() {
       <h1 id="settings-title">{t.settings.title}</h1>
 
       <div className="grid section-margin-top">
+        <BackupReminderNotice />
+
         <fieldset className="settings-panel">
           <legend>{t.settings.languageTitle}</legend>
           <div className="settings-actions">
@@ -173,6 +185,16 @@ export default function SettingsPage() {
           <p>
             <small className="muted">
               {t.settings.storageSummary(summary?.dailyLogs ?? "-", summary?.weeklyCheckIns ?? "-", summary?.workoutLogs ?? "-")}
+            </small>
+          </p>
+          <p>
+            <small className="muted">
+              {t.settings.storagePersistedLabel}:{" "}
+              {persisted === null
+                ? t.settings.storagePersistenceUnsupported
+                : persisted
+                  ? t.settings.storagePersisted
+                  : t.settings.storageNotPersisted}
             </small>
           </p>
           <div className="settings-actions">

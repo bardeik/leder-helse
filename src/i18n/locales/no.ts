@@ -266,7 +266,17 @@ export const no: TranslationDict = {
     importFailed: "Import av sikkerhetskopi mislyktes.",
     storageSummaryFailed: "Kunne ikke lese oppsummering av lokal lagring.",
     backupTooLarge: "Sikkerhetskopien er for stor. Maks størrelse er 5 MB.",
-    backupInvalidJson: "Sikkerhetskopien må være gyldig JSON."
+    backupInvalidJson: "Sikkerhetskopien må være gyldig JSON.",
+    storagePersistedLabel: "Lagringsbeskyttelse",
+    storagePersisted: "Varig: nettleseren sletter ikke dataene dine automatisk.",
+    storageNotPersisted: "Ikke varig: nettleseren kan slette lokale data hvis det blir lite plass. Eksporter en sikkerhetskopi jevnlig.",
+    storagePersistenceUnsupported: "Støttes ikke av denne nettleseren.",
+  },
+  backupReminder: {
+    title: "På tide med sikkerhetskopi",
+    body: "Du har ikke eksportert en sikkerhetskopi de siste 30 dagene. Dataene dine finnes bare på denne enheten.",
+    settingsLink: "Gå til innstillinger",
+    dismissButton: "Påminn meg senere"
   },
 
   notifications: {

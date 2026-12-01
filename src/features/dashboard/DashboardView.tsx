@@ -5,6 +5,7 @@ import { formatLocalNumber } from "@/domain/localeNumber";
 import { formatWorkoutType } from "@/domain/workouts";
 import type { WeeklyTrendPoint, WorkoutLog } from "@/domain/types";
 import type { DashboardTrendHighlights, DashboardWeekSummary } from "@/features/dashboard/trends";
+import { BackupReminderNotice } from "@/components/BackupReminderNotice";
 import { useTranslation } from "@/i18n/LanguageProvider";
 import type { TranslationDict } from "@/i18n/types";
 
@@ -151,6 +152,8 @@ export function DashboardView({
 
   return (
     <div className="grid">
+      <BackupReminderNotice linkToSettings />
+
       <section className="card appear dashboard-quote-card" aria-label={t.dashboard.motivationSection}>
         <p className="dashboard-quote-eyebrow">{t.dashboard.motivationSection}</p>
         <blockquote className="dashboard-quote">&ldquo;{motivationalQuote.text}&rdquo;</blockquote>
