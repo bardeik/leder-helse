@@ -27,7 +27,15 @@ updates:
       lint-and-format:
         patterns:
           - "eslint"
+          - "eslint-*"
+          - "@eslint/*"
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
           - "prettier"
+      typescript:
+        patterns:
+          - "typescript"
+          - "@typescript/native"
     ignore:
       - dependency-name: "eslint"
         update-types:
@@ -38,6 +46,16 @@ updates:
       - dependency-name: "@types/node"
         update-types:
           - "version-update:semver-major"
+    commit-message:
+      prefix: "deps"
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    labels:
+      - "dependencies"
     commit-message:
       prefix: "deps"
 
