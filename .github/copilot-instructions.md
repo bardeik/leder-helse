@@ -31,14 +31,14 @@ Not yet implemented (potential next steps):
 - Cloud sync / multi-device
 
 ## 2) Tech stack (actual, as implemented)
-- Frontend: **Next.js 16.4.3 (App Router)** + **TypeScript 6.0.3** + **React 19.3.1**
+- Frontend: **Next.js 16.4.6 (App Router)** + **TypeScript 6.0.3** + **React 19.3.1**
 - UI: minimal custom CSS, no UI library. Accessible semantic HTML.
 - UI language: **Norwegian (Bokmål) and English** for all user-facing labels and messages.
 - Local storage: **Dexie 4.4.7 (IndexedDB)** — DB name: `leader-health-loop`
   - Tables: `dailyLogs (&date)`, `weeklyCheckIns (&weekStartDate)`, `workoutLogs (++id,date,dateTime,type)`
   - All user data persists locally without network
 - Validation: **Zod 4.6.7** — schemas in `src/domain/schemas.ts`
-- Testing: **Vitest 5.0.5** for unit tests and **Playwright 1.64.1** for Mobile Chrome, Desktop Chrome, and Mobile Safari E2E checks
+- Testing: **Vitest 5.1.2** for unit tests and **Playwright 1.65.1** for Mobile Chrome, Desktop Chrome, and Mobile Safari E2E checks
 - Runtime: **Node.js 26.13.1** in CI and the production container, with **npm 11.13.0**
 
 ## TypeScript / ESLint Setup
