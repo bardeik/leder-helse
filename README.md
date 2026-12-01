@@ -35,12 +35,12 @@ Offline-first app for a 6-week health loop.
 
 ## Tech stack / Teknologistack
 - Node.js 26.13.1 with npm 11.13.0
-- Next.js 16.4.3 (App Router)
+- Next.js 16.4.6 (App Router)
 - TypeScript strict
-- Dexie 4.4.6 for IndexedDB
+- Dexie 4.4.7 for IndexedDB
 - Zod 4.6.7 for validation
-- Vitest 5.0.5 for unit tests
-- Playwright 1.64.1 for Mobile Chrome, Desktop Chrome, and Mobile Safari E2E tests
+- Vitest 5.1.2 for unit tests
+- Playwright 1.65.1 for Mobile Chrome, Desktop Chrome, and Mobile Safari E2E tests
 
 ## Project structure / Prosjektstruktur
 - `src/domain/` — pure domain logic and schemas / ren domene-logikk og skjemaer
