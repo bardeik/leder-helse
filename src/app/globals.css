@@ -388,6 +388,12 @@ small.muted {
   font-weight: 600;
 }
 
+.dashboard-summary-item dd small {
+  display: block;
+  margin-top: 0.25rem;
+  font-weight: 400;
+}
+
 .dashboard-quote-card {
   gap: 0.5rem;
 }
