@@ -28,6 +28,8 @@ test("opens from the menu and adjusts defaults in the requested increments", asy
 });
 
 test("runs activity and rest, holds, resumes and completes without a final rest", async ({ page }) => {
+  // Install before load so the app's 50ms interval and performance.now() both use the fake clock.
+  await page.clock.install();
   await page.goto("/manual-timer", { waitUntil: "networkidle" });
   await page.getByLabel("Aktivitet (sekunder)", { exact: true }).fill("10");
   await page.getByLabel("Aktivitet (sekunder)", { exact: true }).blur();
@@ -35,7 +37,11 @@ test("runs activity and rest, holds, resumes and completes without a final rest"
   await page.getByLabel("Pause (sekunder)", { exact: true }).blur();
   await page.getByLabel("Runder", { exact: true }).fill("2");
   await page.getByLabel("Runder", { exact: true }).blur();
-  await page.clock.install();
+  await expect(page.getByLabel("Aktivitet (sekunder)", { exact: true })).toHaveValue("10");
+  await expect(page.getByLabel("Pause (sekunder)", { exact: true })).toHaveValue("10");
+  await expect(page.getByLabel("Runder", { exact: true })).toHaveValue("2");
+  // Freeze time so only runFor advances the timer.
+  await page.clock.pauseAt(new Date(Date.now() + 60_000));
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page.getByLabel("Runder", { exact: true })).toBeDisabled();
   await page.clock.runFor(3000);
