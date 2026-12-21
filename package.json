@@ -45,7 +45,7 @@
     "fake-indexeddb": "^6.2.9",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "vitest": "^5.0.0"
   },
